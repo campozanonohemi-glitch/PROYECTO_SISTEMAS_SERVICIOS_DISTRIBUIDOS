@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  nodo1:
+    build: .
+    container_name: nodo1
+    environment:
+      - NODE_ID=1
+      - NODES_LIST=nodo1:5000,nodo2:5000,nodo3:5000
+    ports:
+      - "5001:5000"
+    networks:
+      - cluster_net
+
+  nodo2:
+    build: .
+    container_name: nodo2
+    environment:
+      - NODE_ID=2
+      - NODES_LIST=nodo1:5000,nodo2:5000,nodo3:5000
+    ports:
+      - "5002:5000"
+    networks:
+      - cluster_net
+
+  nodo3:
+    build: .
+    container_name: nodo3
+    environment:
+      - NODE_ID=3
+      - NODES_LIST=nodo1:5000,nodo2:5000,nodo3:5000
+    ports:
+      - "5003:5000"
+    networks:
+      - cluster_net
+
+networks:
+  cluster_net:
+    driver: bridge
